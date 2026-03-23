@@ -1,0 +1,6 @@
+services:
+  dispatcher:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    network_mode: host
