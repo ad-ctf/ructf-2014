@@ -1,0 +1,40 @@
+FROM debian:bookworm-slim AS build
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        libogg-dev \
+        libvorbis-dev \
+        uuid-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+COPY server/ /src/
+
+RUN mkdir -p /src/bin \
+    && make clean \
+    && make
+
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        libogg0 \
+        libuuid1 \
+        libvorbis0a \
+        libvorbisenc2 \
+        libvorbisfile3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /srv/musicbox
+
+COPY --from=build /src/bin/musicbox /srv/musicbox/musicbox
+
+RUN mkdir -p /srv/musicbox/uploads
+
+EXPOSE 4242
+
+CMD ["./musicbox"]

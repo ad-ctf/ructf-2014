@@ -1,0 +1,13 @@
+services:
+  musicbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    ports:
+      - "${MUSICBOX_PORT:-4242}:4242"
+    volumes:
+      - musicbox_uploads:/srv/musicbox/uploads
+    restart: unless-stopped
+
+volumes:
+  musicbox_uploads:

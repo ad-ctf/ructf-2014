@@ -1,0 +1,49 @@
+services:
+  chat:
+    name: Chat
+    checker:
+      basedir: ./checkers
+      script: ./chat.checker.pl
+      setup: apt-get update && apt-get install -y perl
+    vuln:
+      basedir: ./services/chat
+  dispatcher:
+    name: Dispatcher
+    checker:
+      basedir: ./checkers
+      script: ./dispatcher.checker.py
+      setup: /bin/true
+    vuln:
+      basedir: ./services/dispatcher
+  feedback:
+    name: Feedback
+    checker:
+      basedir: ./checkers
+      script: ./feedback.py
+      setup: python3 -m pip install --break-system-packages requests
+    vuln:
+      basedir: ./services/feedback
+  fmgs:
+    name: FMGS
+    checker:
+      basedir: ./checkers/FMGS
+      script: ./FMGS.checker.pl
+      setup: apt-get update && apt-get install -y perl
+    vuln:
+      basedir: ./services/FMGS
+  meteo:
+    name: Meteo
+    checker:
+      basedir: ./checkers
+      script: ./meteo.checker.py
+      setup: python3 -m pip install --break-system-packages requests beautifulsoup4
+    vuln:
+      basedir: ./services/meteo
+  musicbox:
+    name: Musicbox
+    checker:
+      basedir: ./checkers
+      script: ./musicbox.py
+      setup: python3 -m pip install --break-system-packages mutagen
+    vuln:
+      basedir: ./services/musicbox

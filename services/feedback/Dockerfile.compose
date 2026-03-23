@@ -1,0 +1,17 @@
+FROM eclipse-temurin:8-jre
+
+RUN useradd --create-home --home-dir /home/feedback feedback \
+    && mkdir -p /home/feedback/data \
+    && chown -R feedback:feedback /home/feedback
+
+WORKDIR /home/feedback
+
+COPY deploy/ /home/feedback/
+
+RUN chown -R feedback:feedback /home/feedback
+
+USER feedback
+
+EXPOSE 7654
+
+CMD ["java", "-XX:+AggressiveOpts", "-Xms128m", "-Xmx320m", "-server", "-jar", "feedback.jar", "7654"]

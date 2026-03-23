@@ -1,0 +1,23 @@
+FROM node:18-bullseye
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /srv/meteo
+
+COPY meteo/ /srv/meteo/
+
+RUN npm install --no-package-lock mysql ejs \
+    && pip3 install --no-cache-dir pymysql
+
+COPY meteo-collector/ /srv/meteo-collector/
+COPY meteo/entrypoint.compose.sh /usr/local/bin/entrypoint.compose.sh
+
+RUN chmod +x /usr/local/bin/entrypoint.compose.sh
+
+EXPOSE 8888 9000
+
+CMD ["/usr/local/bin/entrypoint.compose.sh"]

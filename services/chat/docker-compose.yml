@@ -1,0 +1,22 @@
+services:
+  chat:
+    build:
+      context: ../..
+      dockerfile: services/chat/Dockerfile.compose
+    depends_on:
+      - chat-mongo
+    environment:
+      DB_PORT_27017_TCP_ADDR: chat-mongo
+      LD_LIBRARY_PATH: /usr/lib
+    ports:
+      - "${CHAT_PORT:-5555}:5555"
+    restart: unless-stopped
+
+  chat-mongo:
+    image: mongo:4.4
+    volumes:
+      - chat_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  chat_mongo_data:

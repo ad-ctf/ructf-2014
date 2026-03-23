@@ -1,0 +1,13 @@
+services:
+  feedback:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    ports:
+      - "${FEEDBACK_PORT:-7654}:7654"
+    volumes:
+      - feedback_data:/home/feedback/data
+    restart: unless-stopped
+
+volumes:
+  feedback_data:

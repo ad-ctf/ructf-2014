@@ -1,0 +1,16 @@
+FROM python:2.7-slim
+
+RUN pip install --no-cache-dir \
+    "Flask<2" \
+    "itsdangerous<2" \
+    "Jinja2<3" \
+    "Werkzeug<2" \
+    "click<8"
+
+WORKDIR /srv/dispatcher
+
+COPY . /srv/dispatcher/
+
+EXPOSE 5000
+
+CMD ["python", "main.py"]
