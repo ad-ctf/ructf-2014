@@ -26,12 +26,16 @@ Frequency = db.Store('freq.db', Frequency, 5)
 @app.route('/')
 def hello_world():
     freq = Frequency.execute('select * from frequency limit 25 deck')
+    if session.get('frequency'):
+        session.modified = True
     return render_template('index.html', freq=freq)
 
 
 @app.route('/ack/', methods=['POST', 'GET'])
 def ack():
     last = Messages.execute(u"select * from messages limit 1 deck")
+    if session.get('frequency'):
+        session.modified = True
     return Response(repr(last))
 
 
