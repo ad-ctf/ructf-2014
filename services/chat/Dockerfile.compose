@@ -1,0 +1,28 @@
+FROM debian:bullseye-slim
+
+RUN dpkg --add-architecture armhf \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        libc6:armhf \
+        libgcc-s1:armhf \
+        libstdc++6:armhf \
+        qemu-user-static \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --home-dir /home/chat chat
+
+COPY deploy/chat/chat_service/lib/ /usr/lib/
+COPY deploy/chat/chat_service/chat /home/chat/chat
+
+RUN chown -R chat:chat /home/chat
+
+WORKDIR /home/chat
+
+ENV LD_LIBRARY_PATH=/usr/lib
+
+USER chat
+
+EXPOSE 5555
+
+CMD ["sh", "-lc", "exec qemu-arm-static -L / /home/chat/chat"]

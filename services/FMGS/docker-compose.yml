@@ -1,0 +1,8 @@
+services:
+  fmgs:
+    build:
+      context: .
+      dockerfile: Dockerfile.compose
+    ports:
+      - "${FMGS_PORT:-44100}:44100"
+    restart: unless-stopped
